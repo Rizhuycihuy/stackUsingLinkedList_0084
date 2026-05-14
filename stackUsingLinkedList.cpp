@@ -1,4 +1,5 @@
 #include <iostream>
+
 using namespace std;
 
 class Node
@@ -6,7 +7,8 @@ class Node
   public:
     int data;
     Node *next;
-        Node()
+
+    Node()
     {
         next = NULL;
     }
@@ -16,61 +18,63 @@ class stack
 {
     private:
         Node *top;
+
+        
     public:
-    stack()
-    {
-        top = NULL;
-    }
+        stack()
+        {
+            top = NULL;
+        }
+        int push(int value)
+        {
+            Node *newNode = new Node();
+            newNode->data = value;
+            newNode->next = top;
+            top = newNode;
+            cout << "Push value: " << value << endl;
+            return value;
+        }
 
-    int push(int value)
-    {
-        Node *newNode = new Node();
-        newNode->data = value;
-        newNode->next = top;
-        top = newNode;
-        cout << "Push value: " << value << endl;
-        return value;
-    }
+        void pop()
+        {
+            if (isEmpty())
+            {
+                cout << "Stack is empty." << endl;
+            }
 
-    void pop()
-    {
-    if (isEmpty())
-    {
-    cout << "Stack is empty." << endl;
-    }
-    Node *temp = top;
-    cout << "Popped value: " << temp->data << endl;
-    top = top->next;
-    delete temp;
-  }
+            Node *temp = top;
+            top = top->next;
+            cout << "Popped value: " << temp->data << endl;
+        }
 
-  void peek()
-  {
-      if (top == NULL)
-      {
-        cout << "List is empty." << endl;
-      }
-      else
-      {
-          Node *current = top;
-          while (current != NULL)
-          {
-              cout << current->data << " " << endl;
-              current = current->next;
-          }
-          cout << endl;
-      }
-    }
+        void peek()
+        {
+            if (top == NULL)
+            {
+                cout << "List is empty." << endl;
+            }
+            else
+            {
+                Node *current = top;
+                while (current != NULL)
+                {
+                    cout << current->data << " " << endl;
+                    current = current->next;
+                }
+                cout << endl;
+            }
+        }
 
-      bool isEmpty()
-      {
-          return top == NULL;
-      }
+        bool isEmpty()
+        {
+            return top == NULL;
+        }
 };
 
 int main()
 {
     stack stack;
+    
     int choice = 0;
     int value;
 
