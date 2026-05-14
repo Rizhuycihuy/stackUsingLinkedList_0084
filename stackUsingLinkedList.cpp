@@ -38,5 +38,9 @@ class stack
     {
     cout << "Stack is empty." << endl;
     }
+    Node *temp = top;
+    cout << "Popped value: " << temp->data << endl;
+    top = top->next;
+    delete temp;
   }
 };
